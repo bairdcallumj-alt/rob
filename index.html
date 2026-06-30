@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All About Dogs</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+      color: #222;
+    }
+
+    header {
+      background-color: #4b2e83;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+
+    header p {
+      font-size: 1.1rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 20px;
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .image-holder {
+      width: 100%;
+      margin-bottom: 25px;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #fafafa;
+      border: 3px dashed #999;
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dog-image {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .accordion-button {
+      width: 100%;
+      background-color: #eeeeee;
+      color: #222;
+      cursor: pointer;
+      padding: 18px;
+      border: none;
+      text-align: left;
+      outline: none;
+      font-size: 1.1rem;
+      margin-top: 10px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .accordion-button:hover {
+      background-color: #dddddd;
+    }
+
+    .accordion-content {
+      display: none;
+      padding: 15px 20px;
+      background-color: #f9f9f9;
+      border-left: 4px solid #4b2e83;
+      border-radius: 0 0 8px 8px;
+      line-height: 1.6;
+    }
+
+    .activity-box {
+      margin-top: 30px;
+      padding: 20px;
+      background-color: #eef6ff;
+      border-radius: 12px;
+      border: 2px solid #b8d9ff;
+    }
+
+    .match-row {
+      margin-bottom: 15px;
+    }
+
+    select {
+      padding: 8px;
+      margin-left: 10px;
+      border-radius: 6px;
+      border: 1px solid #aaa;
+    }
+
+    button.check-button {
+      background-color: #4b2e83;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      margin-top: 10px;
+    }
+
+    button.check-button:hover {
+      background-color: #372160;
+    }
+
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>All About Dogs</h1>
+    <p>Learn facts, explore why dogs make great pets, and test your vocabulary.</p>
+  </header>
+
+  <main class="container">
+
+    <div class="image-holder">
+      <img src="dog.jpg" alt="A happy dog" class="dog-image">
+    </div>
+
+    <button class="accordion-button">Dog Facts</button>
+    <div class="accordion-content">
+      <p>Dogs are mammals. They are known for their strong sense of smell, loyalty, and ability to learn from humans.</p>
+      <p>There are hundreds of dog breeds around the world, from tiny Chihuahuas to large Great Danes.</p>
+    </div>
+
+    <button class="accordion-button">Why Dogs Make Great Pets</button>
+    <div class="accordion-content">
+      <p>Dogs can be great companions. They often enjoy spending time with people and can help families feel safe and connected.</p>
+      <p>Looking after a dog also teaches responsibility because dogs need food, exercise, training, and care.</p>
+    </div>
+
+    <button class="accordion-button">How to Care for a Dog</button>
+    <div class="accordion-content">
+      <p>Dogs need fresh water, healthy food, regular exercise, and safe places to rest.</p>
+      <p>They also need attention, training, and regular visits to the vet to stay healthy.</p>
+    </div>
+
+    <section class="activity-box">
+      <h2>Dog Vocabulary Match</h2>
+      <p>Match each dog word to the correct definition.</p>
+
+      <div class="match-row">
+        <label><strong>Breed</strong></label>
+        <select id="breed">
+          <option value="">Choose a definition</option>
+          <option value="wrong">A doctor for animals</option>
+          <option value="correct">A type or kind of dog</option>
+          <option value="wrong">A young dog</option>
+        </select>
+      </div>
+
+      <div class="match-row">
+        <label><strong>Puppy</strong></label>
+        <select id="puppy">
+          <option value="">Choose a definition</option>
+          <option value="correct">A young dog</option>
+          <option value="wrong">A type or kind of dog</option>
+          <option value="wrong">A lead used for walking</option>
+        </select>
+      </div>
+
+      <div class="match-row">
+        <label><strong>Vet</strong></label>
+        <select id="vet">
+          <option value="">Choose a definition</option>
+          <option value="wrong">A young dog</option>
+          <option value="wrong">A dog’s sleeping place</option>
+          <option value="correct">A doctor for animals</option>
+        </select>
+      </div>
+
+      <button class="check-button" onclick="checkAnswers()">Check Answers</button>
+      <p id="result"></p>
+    </section>
+
+  </main>
+
+  <script>
+    const accordionButtons = document.querySelectorAll('.accordion-button');
+
+    accordionButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const content = button.nextElementSibling;
+        if (content.style.display === 'block') {
+          content.style.display = 'none';
+        } else {
+          content.style.display = 'block';
+        }
+      });
+    });
+
+    function checkAnswers() {
+      const breed = document.getElementById('breed').value;
+      const puppy = document.getElementById('puppy').value;
+      const vet = document.getElementById('vet').value;
+
+      let score = 0;
+      if (breed === 'correct') score++;
+      if (puppy === 'correct') score++;
+      if (vet === 'correct') score++;
+
+      const result = document.getElementById('result');
+      result.textContent = 'You got ' + score + ' out of 3 correct.';
+    }
+  </script>
+
+</body>
+</html>
